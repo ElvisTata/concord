@@ -35,3 +35,20 @@ This independent portfolio case study builds on Walmart Labs’ public Concord w
 - The operations owner accepts the service and its cost monitoring.
 
 Upstream: [Walmart Labs Concord](https://github.com/walmartlabs/concord). The scenario and rollout controls are portfolio additions.
+
+
+## Reproduce the Jenkins validation locally
+
+From the repository root, use Terraform 1.6 or later in the 1.x series. The provider download requires network access.
+
+```sh
+cd examples/retail-infrastructure-rollout
+terraform version
+terraform fmt -check -diff
+terraform init -backend=false -no-color
+terraform validate -no-color
+```
+
+Run the commands in order and stop on the first failure. To run the same checks in Jenkins, configure a Pipeline job from SCM on this fork and set the script path to `examples/retail-infrastructure-rollout/Jenkinsfile`. The Jenkinsfile expects an agent labeled `terraform` with Terraform on its PATH.
+
+These checks generate G2 configuration evidence only. They do not require AWS credentials or create AWS resources. Record the checked-out commit, Terraform version, and check output in the change ticket. An AWS plan and cost review remain separate G2 requirements.
